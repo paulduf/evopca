@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "evopca"
+version = "0.1.0"
+description = "Differentiable non-linear PCA via backpropagation through eigendecomposition"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.2",
+    "scikit-learn>=1.4",
+    "openml>=0.14",
+    "matplotlib>=3.8",
+    "pandas>=2.1",
+    "numpy>=1.26",
+    "tqdm>=4.66",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*", "experiments*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
